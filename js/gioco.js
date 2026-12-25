@@ -111,7 +111,16 @@ const MSG = `<p class="msg" id="msg" role="status"></p>`;
 
 /* ---------- copertina ---------- */
 const GRAFFA = `<svg class="graffa" viewBox="0 0 30 76" aria-hidden="true"><path d="M8 20v38q0 9 7 9t7-9V14Q22 4 13 4T4 14v46q0 13 11 13" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3.400" transform="translate(1.500 2)"/><path d="M8 20v38q0 9 7 9t7-9V14Q22 4 13 4T4 14v46q0 13 11 13" fill="none" stroke="#7b8488" stroke-width="3"/><path d="M8 20v38q0 9 7 9t7-9V14Q22 4 13 4T4 14v46q0 13 11 13" fill="none" stroke="#e9eeee" stroke-width="1"/></svg>`;
+/* prima della cartella: la lettera d'incarico */
+const DISTINTIVO = `<svg class="distintivo" viewBox="0 0 120 140" role="img" aria-label="Distintivo da detective"><path d="M60 8l16 9 26-3 6 26q-3 14 3 30-3 40-51 64Q12 110 9 70q6-16 3-30l6-26 26 3z" fill="#000" opacity=".5" filter="url(#m-s3)" transform="translate(3 5)"/><path d="M60 6l16 9 26-3 6 26q-3 14 3 30-3 40-51 64Q12 108 9 68q6-16 3-30l6-26 26 3z" fill="url(#m-ottone)"/><path d="M60 15l14 8 22-3 4 19q-3 14 3 28-4 34-43 55-39-21-43-55 6-14 3-28l4-19 22 3z" fill="none" stroke="#5b431a" stroke-width="1.500"/><path d="M60 16.500l14 8 21-3" fill="none" stroke="#fff3c9" stroke-width="1" opacity=".8"/><path d="M14 44h92l-1 20H15z" fill="#1f2a33"/><path d="M14 44h92M15 64h90" stroke="#f1dca0" stroke-width="1.200"/><text x="60" y="59" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="600" font-size="16.500" letter-spacing="1.500" fill="#f1dfae">DETECTIVE</text><circle cx="56" cy="88" r="13" fill="#d8e3e2" fill-opacity=".35" stroke="#4d3813" stroke-width="4"/><path d="M66 98l12 13" stroke="#4d3813" stroke-width="6" stroke-linecap="round"/><path d="M48 84q3-6 9-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M60 24v12M52 27l4 9M68 27l-4 9" stroke="#5b431a" stroke-width="1.600"/><path d="M18 20q20 50 6 74" stroke="#fff" stroke-width="7" opacity=".16" fill="none" filter="url(#m-s1)"/></svg>`;
 function copertina() {
+  scena.innerHTML = `<div class="lettera"><div class="carta">${DISTINTIVO}<p class="prot">Archivio centrale. Ufficio incarichi.</p><h1></h1>
+  <p class="testo">Per Natale hai vinto un incarico da detective.</p><p class="testo">Insieme a questa lettera hai ricevuto un fascicolo riservato. Dentro c’è un caso che nessuno è riuscito a chiudere. Aprilo per conoscere i dettagli e comincia a risolverlo.</p>
+  <button class="btn" id="prendi">Prendi il fascicolo</button></div></div>`;
+  $("h1", scena).textContent = `Detective ${NOME},`;
+  $("#prendi").onclick = () => { cartella(); scrollTo(0, 0); $("#via").focus({ preventScroll: true }); };
+}
+function cartella() {
   scena.innerHTML = `<div class="copertina"><div class="cartella">${GRAFFA}<p class="prot">Archivio centrale. Riservato all’investigatore incaricato.</p><h1>Fascicolo 1986-B</h1>
   <p class="testo">Una vittima senza nome, trovata di notte in una stanza. Niente sangue. Causa della morte: perdita di pressione. L’incarico è tuo: identificare il corpo e chi lo ha ridotto così.</p>
   <button class="btn" id="via">Apri il fascicolo</button></div></div>`;

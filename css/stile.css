@@ -52,6 +52,18 @@ main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:18px 16px 28px;dis
 .link{background:none;border:0;padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--spento);font-size:15px}
 .cartella .link{color:#33302a}
 
+.lettera{position:relative;margin:auto;width:min(100% - 12px,560px);animation:arriva .7s ease-out both}
+.carta{position:relative;padding:clamp(20px,6vw,48px);color:var(--inchiostro);background:linear-gradient(transparent 33.200%,#0000001a 33.300%,#ffffff4d 33.450%,transparent 33.800%,transparent 66.500%,#0000001a 66.600%,#ffffff4d 66.750%,transparent 67.100%),var(--grana),linear-gradient(115deg,#f0ebdc,#e2dbc6 70%,#cfc7af);box-shadow:inset 0 0 34px #7b6c4633,0 22px 40px #000b;transform:rotate(-.6deg)}
+.lettera::before{content:"";position:absolute;inset:14px -9px -13px 9px;background:var(--grana),linear-gradient(#cbb78c,#a08a5c);border-radius:3px;box-shadow:0 16px 34px #000a;transform:rotate(2deg)}
+.distintivo{float:right;width:clamp(76px,22vw,128px);margin:-6px -4px 8px 14px}
+.lettera .prot{font:16px/1.4 var(--mono);margin-bottom:clamp(12px,4vw,22px)}
+.lettera h1{font-size:clamp(32px,9vw,56px)}
+.lettera .testo{font:17px/1.5 var(--mono);margin-top:16px}
+.lettera .btn{margin-top:26px;background:var(--inchiostro);border-color:var(--inchiostro);color:#fff;padding:13px 26px}
+.lettera :focus-visible{outline-color:#1d6570}
+.copertina{animation:arriva .5s ease-out both}
+@keyframes arriva{from{opacity:0;translate:0 24px}}
+
 /* 1. stanza */
 .uno{display:grid;gap:12px;justify-items:center}
 .uno .capo{justify-self:stretch}
