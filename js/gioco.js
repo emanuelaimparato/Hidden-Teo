@@ -121,7 +121,7 @@ function copertina() {
   $("#prendi").onclick = () => { cartella(); scrollTo(0, 0); $("#via").focus({ preventScroll: true }); };
 }
 function cartella() {
-  scena.innerHTML = `<div class="copertina"><div class="cartella">${GRAFFA}<p class="prot">Archivio centrale. Riservato all’investigatore incaricato.</p><h1>Fascicolo 1986-B</h1>
+  scena.innerHTML = `<div class="copertina"><div class="cartella">${GRAFFA}<p class="prot">Archivio centrale. Riservato all’investigatore incaricato.</p><h1>Fascicolo 47-B</h1>
   <p class="testo">Una vittima senza nome, trovata di notte in una stanza. Niente sangue. Causa della morte: perdita di pressione. L’incarico è tuo: identificare il corpo e chi lo ha ridotto così.</p>
   <button class="btn" id="via">Apri il fascicolo</button></div></div>`;
   $("#via").onclick = () => { st.fase = 1; salva(); mostra(); };
@@ -130,7 +130,7 @@ function cartella() {
 /* chi riapre il gioco dopo averlo finito sceglie da dove ripartire */
 function archiviato() {
   document.body.classList.remove("fine");
-  scena.innerHTML = `<div class="copertina"><div class="cartella">${GRAFFA}<p class="prot">Archivio centrale. Caso archiviato.</p><h1>Fascicolo 1986-B</h1>
+  scena.innerHTML = `<div class="copertina"><div class="cartella">${GRAFFA}<p class="prot">Archivio centrale. Caso archiviato.</p><h1>Fascicolo 47-B</h1>
   <p class="testo">Su questo dispositivo l’indagine è già stata conclusa.</p><div class="riga"><button class="btn" id="capo">Ricomincia da capo</button><button class="link" id="riv">Rivedi la chiusura</button></div></div></div>`;
   $("#capo").onclick = () => { st = nuovo(); salva(); mostra(); }; $("#riv").onclick = mostra;
 }
